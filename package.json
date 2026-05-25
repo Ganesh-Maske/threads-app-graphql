@@ -5,11 +5,13 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "start": "node build/index.js",
-    "dev": "tsc-watch --onSuccess \"npm start\""
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node build/src/index.js"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^25.9.1",
     "tsc-watch": "^7.2.0",
     "typescript": "^6.0.3"
@@ -21,6 +23,7 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "graphql": "^16.14.0",
+    "jsonwebtoken": "^9.0.3",
     "prisma": "^6.9.0",
     "ts-node": "^10.9.2"
   }

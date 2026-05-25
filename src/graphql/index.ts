@@ -4,19 +4,21 @@ async function createApolloGraphqlServer() {
     const server = new ApolloServer({
       typeDefs:`
             type Query{
-              hello: String
+                ${User.queries}
             }
             type Mutation{
             ${User.mutations}
             }
      `,   //Schema
-      resolvers: {
-        Query:{
-            ...User.resolvers.queries,
-            ...User.resolvers.mutations,
-        },
-        Mutation:{},
-      }
+     resolvers: {
+      Query: {
+        ...User.resolvers.Query,
+      },
+
+      Mutation: {
+        ...User.resolvers.Mutation,
+      },
+    },
         
 });
     await server.start();
