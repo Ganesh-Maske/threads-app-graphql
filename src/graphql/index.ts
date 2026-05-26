@@ -3,8 +3,10 @@ import {User} from './user/index.js'
 async function createApolloGraphqlServer() {
     const server = new ApolloServer({
       typeDefs:`
+            ${User.typeDefs}
             type Query{
                 ${User.queries}
+                getContext: String
             }
             type Mutation{
             ${User.mutations}
@@ -13,6 +15,10 @@ async function createApolloGraphqlServer() {
      resolvers: {
       Query: {
         ...User.resolvers.Query,
+        getContext: (_: any, parameter:any, context)=>{
+            console.log("context", context);
+            return "okey";
+        }
       },
 
       Mutation: {

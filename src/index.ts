@@ -1,6 +1,7 @@
 import express from 'express'
 import { expressMiddleware } from '@as-integrations/express5';
 import createApolloGraphqlServer from './graphql/index.js';
+import UserServices from './services/user.js';
 
 
 async function init() {
@@ -15,7 +16,18 @@ app.get ("/",(req,res)=>{
 })
 
 
-app.use("/graphql", expressMiddleware (await createApolloGraphqlServer()));
+app.use("/graphql", expressMiddleware (await createApolloGraphqlServer(),{
+    context: async({req})=>{
+       const token = req.headers['token'] as string;
+       try {
+         const user = UserServices.decodeJWTTOken(token);
+         return{user};
+       } catch (error) {
+        return{};
+       }
+    },
+})
+);
 
 app.listen(PORT,()=> console.log(`Server Started at PORT:${PORT}`));
 
